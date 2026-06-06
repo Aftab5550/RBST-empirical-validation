@@ -1,0 +1,9 @@
+\section{Theoretical Framework}
+
+The structural efficiency of a search tree is accurately quantified by its Internal Path Length (IPL), denoted as $D_n$, which is the sum of the depths of all $n$ nodes. For a standard BST constructed from a purely random permutation of $n$ keys, the expected IPL is defined as:
+$$E[D_n] = 2(n+1)H_n - 4n$$
+where $H_n$ is the $n$-th Harmonic number, approximated by $H_n \approx \ln(n) + \gamma$ (with Euler's constant $\gamma \approx 0.5772$). This yields an expected asymptotic complexity of $O(n \log n)$. In the worst-case scenario (strict sequential insertion), the tree forms a linked list with an IPL of $\frac{n(n-1)}{2}$, or $O(n^2)$.
+
+RBSTs achieve the $O(n \log n)$ guarantee unconditionally by inserting a new key at the root of a subtree of size $s$ with probability $\frac{1}{s+1}$. 
+
+Regarding deletions, standard asymmetric Hibbard deletion replaces a removed node with the minimum value of its right subtree. Eppinger \cite{eppinger1983empirical} demonstrated that intermixed insertions and Hibbard deletions eventually cause the tree to lean left, increasing the expected height and degrading the expected IPL from $O(n \log n)$ to $O(n^{1.5})$. RBSTs theoretically prevent this by joining the left and right subtrees probabilistically based on their relative sizes.

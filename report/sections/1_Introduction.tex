@@ -1,0 +1,7 @@
+\section{Introduction}
+
+Binary Search Trees (BSTs) are fundamental data structures that provide efficient search, insertion, and deletion operations. While their expected time complexity for these operations is $O(\log n)$ when constructed from randomly permuted input sequences, their deterministic nature makes them highly susceptible to worst-case input. Sequential insertions result in degenerate, unbalanced structures that degrade operational efficiency to $O(n)$. 
+
+To overcome this without the rigid balancing overhead of AVL or Red-Black trees, Martínez and Roura introduced Randomized Binary Search Trees (RBSTs) \cite{martinez1998randomized}. By employing probabilistic rotations during insertion and random join operations during deletion, RBSTs structurally mimic randomly built trees regardless of the actual input permutation.
+
+Furthermore, standard BSTs suffer from long-term structural degradation due to asymmetric deletions, a phenomenon empirically proven by Jeffrey Eppinger in 1983 \cite{eppinger1983empirical}. This report conducts a rigorous empirical study to validate the theoretical guarantees of RBSTs, contrasting their resilience against the systemic degradation inherent in standard BSTs across millions of operations.

@@ -1,0 +1,19 @@
+\section{Implementation Details}
+
+Both the standard BST and the RBST were implemented in C++ using a generic, pointer-based template architecture to maximize memory efficiency and rotation speed. 
+
+Each node in the RBST maintains a size attribute, representing the total number of nodes in its sub-hierarchy. During an insertion, the algorithm recursively traverses the tree. At each step, it generates a pseudo-random integer in the range $[0, size]$. If the generated value is $0$, the new key is inserted as a leaf and immediately pulled to the root of the current subtree via standard AVL-style $O(1)$ pointer rotations.
+
+\begin{lstlisting}[language=C++, basicstyle=\ttfamily\footnotesize, frame=single, numbers=none]
+Node<T>* insertRandom(Node<T>* node, T key) {
+    if (!node) return new Node<T>(key);
+    int random_val = rand() % (node->size + 1);
+    if (random_val == 0) return insertRoot(node, key);
+    if (key < node->key) node->left = insertRandom(node->left, key);
+    else node->right = insertRandom(node->right, key);
+    updateSize(node);
+    return node;
+}
+\end{lstlisting}
+
+Randomized deletion relies on a probabilistic join operation. When a node is deleted, its left and right subtrees are merged. The new root is chosen randomly, heavily weighted by the structural size of the respective subtrees, thereby preserving the randomized topological geometry without shifting the tree's center of mass.

@@ -1,0 +1,24 @@
+# C++ Build Artifacts
+build/
+*.o
+*.out
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# LaTeX Auxiliary Files
+report/*.aux
+report/*.log
+report/*.toc
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+
+# OS Generated Files
+.DS_Store
+Thumbs.db

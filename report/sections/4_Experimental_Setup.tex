@@ -1,0 +1,8 @@
+\section{Experimental Setup}
+
+The empirical validation was orchestrated in C++ across three distinct simulation phases. To ensure high-performance execution over millions of iterations, all executables were compiled using the GCC compiler with the \texttt{-O3} optimization flag.
+
+Phase 1 evaluated insertion resilience. Trees of size $n$ ranging from $1,000$ to $10,000$ (in increments of $1,000$) were constructed. For each $n$, keys were inserted in strict increasing order, strict decreasing order, and random order into an RBST, alongside a standard BST control model. To statistically reduce variance and capture maximum bounds, the experiment was repeated $M = 50$ times for each configuration.
+
+Phase 2 and Phase 3 modeled Eppinger's deletion study. An initial tree was populated, and then subjected to an equal sequence of randomly selected deletions immediately followed by random insertions. 
+Phase 2 utilized $N = 2000$ and $M = 200,000$ iterations to study short-term Hibbard compression dynamics. Phase 3 aggressively scaled the ratio, utilizing an initial tree size of $N = 200$ against $M = 2,000,000$ iterations to force the asymptotic limits of the data structures and observe the theoretical $O(n^{1.5})$ degradation in the standard BST.

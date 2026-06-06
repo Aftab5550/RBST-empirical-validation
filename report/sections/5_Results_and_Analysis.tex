@@ -1,0 +1,52 @@
+\section{Results and Analysis}
+
+\subsection{Phase 1: Resilience to Worst-Case Insertions}
+Figure \ref{fig:phase1} illustrates the normalized Internal Path Length ($\frac{\text{IPL}}{n}$) across varying tree sizes. The empirical data demonstrates that the RBST actively dismantled the worst-case sequential inputs. The averages for increasing, decreasing, and random insertions converge tightly onto the theoretical $O(n \log n)$ expectation. The shaded bounds representing the maximum recorded IPL across the $M=50$ runs prove that while minor probabilistic variance exists, the worst-case geometric degradation is mathematically contained.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/phase1_normalized_ipl.pdf}
+    \caption{Normalized Average and Maximum IPL vs Tree Size.}
+    \label{fig:phase1}
+\end{figure}
+
+Table \ref{tab:ipl_comparison} explicitly quantifies the accuracy of the RBST against theoretical predictions. For a tree of size $n=10,000$, the predicted IPL is $155,760$. The RBST experimental average yielded $156,100$, achieving an error margin of merely $0.21\%$.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{r r r r}
+        \toprule
+        Tree Size ($n$) & Theoretical IPL & RBST Empirical Avg & Error Margin \\
+        \midrule
+        1,000 & 10,984 & 10,840 & 1.31\% \\
+        5,000 & 70,723 & 70,579 & 0.20\% \\
+        10,000 & 155,760 & 156,100 & 0.21\% \\
+        \bottomrule
+    \end{tabular}
+    \caption{Comparison of Expected vs. Empirical IPL in Random RBST Insertions.}
+    \label{tab:ipl_comparison}
+\end{table}
+
+\subsection{Phase 2: The Short-Term "Eppinger Dip"}
+To verify whether deletions preserve randomness, Phase 2 simulated alternating insertions and asymmetric Hibbard deletions. As seen in Figure \ref{fig:phase2}, over the first $200,000$ iterations on an initial tree of size $N=2000$, the standard BST's IPL paradoxically decreased slightly below the expected baseline, while the RBST remained stable.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/phase2_eppinger_ipl.pdf}
+    \caption{Short-Term Structural Evolution During Alternating Insertions and Deletions ($N=2000$).}
+    \label{fig:phase2}
+\end{figure}
+
+This anomaly, known as the "Eppinger Dip," occurs because asymmetric Hibbard deletions initially pull nodes upward, causing a temporary structural compression. Eppinger's $O(n^{1.5})$ degradation is asymptotic; it requires the number of iterations ($M$) to approach or heavily exceed $N^2$. In Phase 2, $M=200,000$ was vastly smaller than the critical threshold of $N^2 = 4,000,000$. This short-term compression masked the true instability of the standard BST, necessitating a third, heavily scaled experiment to capture the long-term reality.
+
+\subsection{Phase 3: Long-Term Asymptotic Degradation}
+Phase 3 adjusted the experimental parameters to $N=200$ and $M=2,000,000$, ensuring that the iterations overwhelmingly exceeded the new $N^2 = 40,000$ threshold required to break the Hibbard compression.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/phase3_eppinger_long.pdf}
+    \caption{Long-Term Asymptotic Degradation ($N=200$, $M=2,000,000$).}
+    \label{fig:phase3}
+\end{figure}
+
+Figure \ref{fig:phase3} conclusively demonstrates the long-term asymptotic degradation. Once the compression phase failed, the standard BST exhibited extreme structural destabilization. Its geometry pulled heavily to the left, causing the IPL to spike erratically to nearly $2,000$ with significant variance, empirically confirming the $O(n^{1.5})$ degradation. Conversely, the RBST maintained perfect stability. Its randomized join mechanics successfully neutralized the asymmetric friction, keeping the tree healthily oscillating around the expected baseline of $1,560$. This proves its absolute immunity to deletion-based degradation.

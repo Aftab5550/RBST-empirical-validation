@@ -1,0 +1,51 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{hyperref}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage{tikz}
+\usepackage{float}
+
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{0.75em}
+\setlength{\cftbeforesubsecskip}{0.5em}
+
+\setlength{\parskip}{0.5em}
+\onehalfspacing
+
+\title{\textbf{Advanced Data Structures}\\ Empirical Validation of Randomized Binary Search Trees}
+\author{Miquel Sala, Aftab Ahmed}
+\date{\today}
+
+\begin{document}
+\pagenumbering{gobble}
+
+\maketitle
+
+\input{abstract.tex}
+
+\newpage
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+\input{sections/1_Introduction.tex}
+\input{sections/2_Theoretical_Framework.tex}
+\input{sections/3_Implementation_Details.tex}
+\input{sections/4_Experimental_Setup.tex}
+\input{sections/5_Results_and_Analysis.tex}
+\input{sections/6_Conclusion.tex}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
