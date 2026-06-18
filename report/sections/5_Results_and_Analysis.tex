@@ -5,7 +5,7 @@ Figure \ref{fig:phase1} illustrates the normalized Internal Path Length ($\frac{
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{figures/phase1_normalized_ipl.pdf}
+    \includegraphics[width=0.75\textwidth]{figures/phase1_normalized_ipl.pdf}
     \caption{Normalized Average and Maximum IPL vs Tree Size.}
     \label{fig:phase1}
 \end{figure}
@@ -27,7 +27,7 @@ Table \ref{tab:ipl_comparison} explicitly quantifies the accuracy of the RBST ag
     \label{tab:ipl_comparison}
 \end{table}
 
-\subsection{Phase 2: The Short-Term "Eppinger Dip"}
+\subsection{Phase 2: The Short-Term ``Eppinger Dip''}
 To verify whether deletions preserve randomness, Phase 2 simulated alternating insertions and asymmetric Hibbard deletions. As seen in Figure \ref{fig:phase2}, over the first $200,000$ iterations on an initial tree of size $N=2000$, the standard BST's IPL paradoxically decreased slightly below the expected baseline, while the RBST remained stable.
 
 \begin{figure}[H]
@@ -37,14 +37,14 @@ To verify whether deletions preserve randomness, Phase 2 simulated alternating i
     \label{fig:phase2}
 \end{figure}
 
-This anomaly, known as the "Eppinger Dip," occurs because asymmetric Hibbard deletions initially pull nodes upward, causing a temporary structural compression. Eppinger's $O(n^{1.5})$ degradation is asymptotic; it requires the number of iterations ($M$) to approach or heavily exceed $N^2$. In Phase 2, $M=200,000$ was vastly smaller than the critical threshold of $N^2 = 4,000,000$. This short-term compression masked the true instability of the standard BST, necessitating a third, heavily scaled experiment to capture the long-term reality.
+This anomaly, known as the ``Eppinger Dip'', occurs because asymmetric Hibbard deletions initially pull nodes upward, causing a temporary structural compression. Eppinger's $O(n^{1.5})$ degradation is asymptotic; it requires the number of iterations ($M$) to approach or heavily exceed $N^2$. In Phase 2, $M=200,000$ was vastly smaller than the critical threshold of $N^2 = 4,000,000$. This short-term compression masked the true instability of the standard BST, necessitating a third, heavily scaled experiment to capture the long-term reality.
 
 \subsection{Phase 3: Long-Term Asymptotic Degradation}
 Phase 3 adjusted the experimental parameters to $N=200$ and $M=2,000,000$, ensuring that the iterations overwhelmingly exceeded the new $N^2 = 40,000$ threshold required to break the Hibbard compression.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{figures/phase3_eppinger_long.pdf}
+    \includegraphics[width=0.85\textwidth]{figures/phase3_eppinger_long.pdf}
     \caption{Long-Term Asymptotic Degradation ($N=200$, $M=2,000,000$).}
     \label{fig:phase3}
 \end{figure}
