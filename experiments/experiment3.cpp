@@ -9,8 +9,8 @@
 using namespace std;
 
 int main() {
-    int N = 200;
-    int M = 2000000;
+    int N = 5000;
+    int M = 50000000;
     int track_interval = 10000;
 
     ofstream outfile("results/phase3_eppinger_long.csv");

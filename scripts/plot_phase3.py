@@ -11,7 +11,7 @@ plt.plot(df['Iterations'], df['BST_IPL'], label='Standard BST', color='red', lin
 
 plt.xlabel('Insertion / Deletion Pairs')
 plt.ylabel('Internal Path Length (IPL)')
-plt.title('Long-Term Asymptotic Degradation (N=200)')
+plt.title('Long-Term Asymptotic Degradation')
 plt.legend()
 plt.grid(True, linestyle=':', alpha=0.7)
 

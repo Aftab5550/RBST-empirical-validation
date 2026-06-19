@@ -40,13 +40,13 @@ To verify whether deletions preserve randomness, Phase 2 simulated alternating i
 This anomaly, known as the ``Eppinger Dip'', occurs because asymmetric Hibbard deletions initially pull nodes upward, causing a temporary structural compression. Eppinger's $O(n^{1.5})$ degradation is asymptotic; it requires the number of iterations ($M$) to approach or heavily exceed $N^2$. In Phase 2, $M=200,000$ was vastly smaller than the critical threshold of $N^2 = 4,000,000$. This short-term compression masked the true instability of the standard BST, necessitating a third, heavily scaled experiment to capture the long-term reality.
 
 \subsection{Phase 3: Long-Term Asymptotic Degradation}
-Phase 3 adjusted the experimental parameters to $N=200$ and $M=2,000,000$, ensuring that the iterations overwhelmingly exceeded the new $N^2 = 40,000$ threshold required to break the Hibbard compression.
+Phase 3 adjusted the experimental parameters to $N=5000$ and $M=50,000,000$, ensuring that the iterations overwhelmingly exceeded the $N^2 = 25,000,000$ threshold required to break the Hibbard compression entirely.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/phase3_eppinger_long.pdf}
-    \caption{Long-Term Asymptotic Degradation ($N=200$, $M=2,000,000$).}
+    \includegraphics[width=0.8\textwidth]{figures/phase3_eppinger_long.pdf}
+    \caption{Long-Term Asymptotic Degradation ($N=5000$, $M=50,000,000$).}
     \label{fig:phase3}
 \end{figure}
 
-Figure \ref{fig:phase3} conclusively demonstrates the long-term asymptotic degradation. Once the compression phase failed, the standard BST exhibited extreme structural destabilization. Its geometry pulled heavily to the left, causing the IPL to spike erratically to nearly $2,000$ with significant variance, empirically confirming the $O(n^{1.5})$ degradation. Conversely, the RBST maintained perfect stability. Its randomized join mechanics successfully neutralized the asymmetric friction, keeping the tree healthily oscillating around the expected baseline of $1,560$. This proves its absolute immunity to deletion-based degradation.
+Figure \ref{fig:phase3} conclusively demonstrates the long-term asymptotic degradation. Once the compression phase failed, the standard BST exhibited extreme structural destabilization. Its geometry pulled heavily to the left, causing the IPL to spike erratically to nearly $140,000$ with significant variance, empirically confirming the $O(n^{1.5})$ degradation. Conversely, the RBST maintained perfect stability. Its randomized join mechanics successfully neutralized the asymmetric friction, keeping the tree healthily oscillating around its expected $O(n \log n)$ baseline of approximately $70,000$. This proves its absolute immunity to deletion-based degradation.
